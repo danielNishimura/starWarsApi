@@ -1,0 +1,29 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # 1. Serviço da Aplicação PHP/Apache (que contém o seu código MVC/Facade)
+  app:
+    # Usa o Dockerfile que você acabou de criar para construir a imagem
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # Mapeia a porta 80 do container para a porta 8000 da sua máquina local
+    # Assim, você acessa em http://localhost:8000
+    ports:
+      - "8000:80"
+    
+    # Monta o diretório atual do seu código na pasta do servidor web do container.
+    # Isso permite que você edite os arquivos localmente e veja as mudanças instantaneamente
+    # Sem precisar reconstruir a imagem toda hora.
+    volumes:
+      - .:/var/www/html
+    
+    # Nomeia o container para facilitar o gerenciamento
+    container_name: starwarsapi_app
+    
+    # Inicia o container junto com o docker compose
+    restart: always
+
+# Se você tivesse um banco de dados (MySQL ou PostgreSQL), ele seria o próximo serviço aqui.
